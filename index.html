@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نَقْش | Naqsh Patisserie — حلويات حرفية ومخبوزات فرنسية</title>
+
+  <!-- Google Fonts: Amiri (Editorial Serif) & IBM Plex Sans Arabic (Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Amiri"', 'serif'],
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FBF8F3',
+            creamDark: '#F3EDE3',
+            espresso: '#1C1613',
+            espressoSoft: '#5A4D45',
+            charcoal: '#14110F',
+            charcoalCard: '#1C1815',
+            terracotta: '#B85D3B',
+            terracottaDark: '#9A4B2E',
+            pistachio: '#4A6B52',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --bg-alt: #F3EDE3;
+      --ink: #1C1613;
+      --ink-muted: #5A4D45;
+      --hairline: rgba(28, 22, 19, 0.12);
+      --accent: #B85D3B;
+      --pistachio: #4A6B52;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark {
+      --bg: #14110F;
+      --bg-alt: #1C1815;
+      --ink: #F5EFE6;
+      --ink-muted: #B6A99D;
+      --hairline: rgba(245, 239, 230, 0.14);
+      --accent: #D0724E;
+      --pistachio: #6E9477;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-editorial), color 0.45s var(--ease-editorial);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Amiri', serif;
+    }
+
+    .hairline-border {
+      border-color: var(--hairline);
+    }
+
+    /* Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pistachio), var(--accent));
+      z-index: 90;
+      transition: width 0.08s linear;
+    }
+
+    /* Hero Load Animations (clip-path + translateY) */
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      clip-path: inset(0 0 100% 0);
+      animation: heroReveal 1s var(--ease-editorial) forwards;
+    }
+    .hero-reveal-img {
+      opacity: 0;
+      transform: scale(1.06);
+      clip-path: inset(8% 0 0 0 round 1.25rem);
+      animation: heroImgReveal 1.2s var(--ease-editorial) forwards;
+    }
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.24s; }
+    .delay-3 { animation-delay: 0.36s; }
+    .delay-4 { animation-delay: 0.48s; }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(0 0 0% 0);
+      }
+    }
+
+    @keyframes heroImgReveal {
+      to {
+        opacity: 1;
+        transform: scale(1);
+        clip-path: inset(0% 0 0 0 round 1.25rem);
+      }
+    }
+
+    /* Infinite Marquee Ticker */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); } /* RTL direction */
+    }
+
+    /* Scroll Reveal System */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+      will-change: transform, opacity;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sliding Category Indicator */
+    #categoryIndicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 9999px;
+      background-color: var(--ink);
+      transition: transform 0.45s var(--ease-editorial), width 0.45s var(--ease-editorial);
+      z-index: 0;
+    }
+
+    /* Tactile Product Card */
+    .product-card {
+      transition: transform 0.45s var(--ease-editorial), border-color 0.35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+    .product-card .card-img {
+      transition: transform 0.75s var(--ease-editorial);
+    }
+    .product-card:hover .card-img {
+      transform: scale(1.07);
+    }
+    .product-card .action-strip {
+      transform: translateY(100%);
+      transition: transform 0.4s var(--ease-editorial);
+    }
+    .product-card:hover .action-strip,
+    .product-card:focus-within .action-strip {
+      transform: translateY(0);
+    }
+
+    /* Slide-over Drawers (From Left in RTL) */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-editorial);
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel-left {
+      transform: translateX(-105%);
+      transition: transform 0.5s var(--ease-editorial);
+    }
+    .drawer-panel-left.open {
+      transform: translateX(0);
+    }
+    .drawer-panel-top {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s var(--ease-editorial), opacity 0.35s ease;
+    }
+    .drawer-panel-top.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Floating Label Inputs */
+    .floating-group input:focus ~ label,
+    .floating-group input:not(:placeholder-shown) ~ label,
+    .floating-group textarea:focus ~ label,
+    .floating-group textarea:not(:placeholder-shown) ~ label {
+      transform: translateY(-1.55rem) scale(0.84);
+      color: var(--accent);
+    }
+
+    /* Toast Notification */
+    #toast {
+      transform: translateY(140%);
+      opacity: 0;
+      transition: transform 0.45s var(--ease-editorial), opacity 0.35s ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Subtle Price Flip */
+    .price-bump {
+      animation: priceBump 0.3s var(--ease-editorial);
+    }
+    @keyframes priceBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.09); color: var(--accent); }
+      100% { transform: scale(1); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(184, 93, 59, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(184, 93, 59, 0.65);
+    }
+  </style>
+</head>
+<body class="selection:bg-terracotta selection:text-white">
+
+  <!-- Fixed Scroll Progress Bar -->
+  <div id="scrollProgress"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 border-b hairline-border bg-[#FBF8F3]/85 dark:bg-[#14110F]/85 backdrop-blur-md transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-baseline gap-2.5 group">
+        <span class="font-editorial text-3xl sm:text-4xl font-bold tracking-tight leading-none text-espresso dark:text-[#F5EFE6] group-hover:text-terracotta transition-colors">نَقْش</span>
+        <span class="text-[11px] uppercase tracking-[0.22em] font-medium text-espressoSoft dark:text-[#B6A99D] hidden sm:inline-block border-r hairline-border pr-2.5">Naqsh Patisserie</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#home" class="nav-link relative py-1 text-espresso dark:text-[#F5EFE6] hover:text-terracotta transition-colors">الرئيسية</a>
+        <a href="#menu" class="nav-link relative py-1 text-espressoSoft dark:text-[#B6A99D] hover:text-terracotta transition-colors">الحلويات</a>
+        <a href="#story" class="nav-link relative py-1 text-espressoSoft dark:text-[#B6A99D] hover:text-terracotta transition-colors">قصتنا</a>
+        <a href="#contact" class="nav-link relative py-1 text-espressoSoft dark:text-[#B6A99D] hover:text-terracotta transition-colors">تواصل معنا</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Theme Toggle -->
+        <button id="themeToggle" type="button" aria-label="تبديل المظهر" class="w-10 h-10 rounded-full border hairline-border flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-colors">
+          <svg id="sunIcon" class="w-[18px] h-[18px] hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-[18px] h-[18px] block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="openCartBtn" type="button" aria-label="سلة الطلبات" class="relative h-10 px-4 rounded-full border hairline-border flex items-center gap-2 text-sm font-medium hover:bg-espresso hover:text-cream dark:hover:bg-[#F5EFE6] dark:hover:text-charcoal transition-all duration-300">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="hidden sm:inline">السلة</span>
+          <span id="cartCountBadge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-white text-[11px] font-semibold flex items-center justify-center transition-transform">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="openMobileMenuBtn" type="button" aria-label="القائمة" class="md:hidden w-10 h-10 rounded-full border hairline-border flex items-center justify-center hover:border-terracotta transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Menu Drawer -->
+  <div id="mobileMenu" class="drawer-panel-top fixed inset-0 z-50 bg-cream dark:bg-charcoal flex flex-col justify-between p-8 md:hidden">
+    <div class="flex items-center justify-between border-b hairline-border pb-6">
+      <span class="font-editorial text-3xl font-bold">نَقْش</span>
+      <button id="closeMobileMenuBtn" type="button" aria-label="إغلاق القائمة" class="w-11 h-11 rounded-full border hairline-border flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-6 font-editorial text-4xl">
+      <a href="#home" class="mobile-nav-link hover:text-terracotta transition-colors">الرئيسية</a>
+      <a href="#menu" class="mobile-nav-link hover:text-terracotta transition-colors">قائمة الحلويات</a>
+      <a href="#story" class="mobile-nav-link hover:text-terracotta transition-colors">قصتنا والحِرفة</a>
+      <a href="#contact" class="mobile-nav-link hover:text-terracotta transition-colors">تواصل معنا</a>
+    </nav>
+    <div class="border-t hairline-border pt-6 text-sm text-espressoSoft dark:text-[#B6A99D] flex items-center justify-between">
+      <span>القاهرة · الإسكندرية</span>
+      <span>يومياً 9 ص – 11 م</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Editorial Copy -->
+        <div class="lg:col-span-6 space-y-6 order-2 lg:order-1">
+          <div class="hero-reveal delay-1 inline-flex items-center gap-2.5 text-xs tracking-wide font-medium text-pistachio border border-pistachio/30 bg-pistachio/5 rounded-full px-4 py-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>
+            <span>مخبوزات وحلويات حرفية تُحضّر فجر كل يوم</span>
+          </div>
+
+          <h1 class="hero-reveal delay-2 font-editorial text-5xl sm:text-6xl xl:text-7xl leading-[1.12] font-bold tracking-tight">
+            حين تلتقي <span class="text-terracotta italic">أصالة الشرق</span> برقة الباتيسيري الفرنسي
+          </h1>
+
+          <p class="hero-reveal delay-3 text-base sm:text-lg text-espressoSoft dark:text-[#B6A99D] leading-relaxed max-w-xl font-light">
+            في مطبخ <strong>نَقْش</strong> نُعامل كل قطعة كلوحة فنية صُنعت من سمن بلدي صافي، فستق حلبي محمص، وزبدة فرنسية معتقة. مذاق هادئ، سكر متوازن، وتفاصيل لا تُنسى.
+          </p>
+
+          <div class="hero-reveal delay-4 flex flex-wrap items-center gap-4 pt-2">
+            <a href="#menu" class="px-7 py-3.5 rounded-full bg-espresso text-cream dark:bg-[#F5EFE6] dark:text-charcoal text-sm font-semibold hover:bg-terracotta dark:hover:bg-terracotta dark:hover:text-white transition-all duration-300 inline-flex items-center gap-2.5">
+              <span>تصفّح القائمة</span>
+              <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#story" class="px-6 py-3.5 rounded-full border hairline-border text-sm font-medium hover:border-espresso dark:hover:border-[#F5EFE6] transition-colors">
+              اكتشف حِرفتنا
+            </a>
+          </div>
+
+          <!-- Editorial Meta Row -->
+          <div class="hero-reveal delay-4 grid grid-cols-3 gap-6 pt-8 border-t hairline-border max-w-md">
+            <div>
+              <div class="font-editorial text-3xl font-bold leading-none">١٠٠٪</div>
+              <div class="text-xs text-espressoSoft dark:text-[#B6A99D] mt-1.5">مكونات طبيعية</div>
+            </div>
+            <div>
+              <div class="font-editorial text-3xl font-bold leading-none">٢ س</div>
+              <div class="text-xs text-espressoSoft dark:text-[#B6A99D] mt-1.5">توصيل مُبرّد</div>
+            </div>
+            <div>
+              <div class="font-editorial text-3xl font-bold leading-none">٤.٩</div>
+              <div class="text-xs text-espressoSoft dark:text-[#B6A99D] mt-1.5">تقييم الضيوف</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Image Frame -->
+        <div class="lg:col-span-6 order-1 lg:order-2 relative">
+          <div class="hero-reveal-img relative aspect-[4/5] sm:aspect-[5/5] w-full overflow-hidden rounded-[20px] border hairline-border bg-creamDark dark:bg-charcoalCard">
+            <img
+              src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=85"
+              alt="تشكيلة حلويات نقش الفاخرة"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/900x1000/F3EDE3/1C1613?text=Naqsh+Patisserie'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1C1613]/40 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+
+          <!-- Floating Artisan Badge -->
+          <div class="hero-reveal delay-4 absolute -bottom-5 right-4 sm:right-8 bg-cream/95 dark:bg-charcoalCard/95 backdrop-blur-md border hairline-border rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/5 max-w-[240px]">
+            <div class="flex items-center gap-3 mb-1.5">
+              <span class="w-8 h-8 rounded-full bg-terracotta/12 text-terracotta flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"></path>
+                </svg>
+              </span>
+              <span class="text-xs font-semibold text-terracotta">الأكثر طلباً هذا الأسبوع</span>
+            </div>
+            <div class="font-editorial text-xl font-bold leading-snug">بوكس نَقْش المَلَكي</div>
+            <div class="text-xs text-espressoSoft dark:text-[#B6A99D] mt-0.5">بقلاوة فستق · ماكرون · ترافل</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INFINITE MARQUEE TICKER ================= -->
+    <section class="marquee-wrapper border-y hairline-border bg-creamDark/60 dark:bg-charcoalCard/60 overflow-hidden py-4 select-none">
+      <div class="marquee-track flex items-center gap-12 text-sm font-medium text-espresso dark:text-[#F5EFE6]">
+        <!-- Set 1 -->
+        <div class="flex items-center gap-12 shrink-0 pl-12">
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>سمن بلدي ١٠٠٪</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>خبز طازج يومياً</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>تغليف فاخر للهدايا</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>توصيل مبرد خلال ساعتين</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>شوكولاتة بلجيكية داكنة</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>فستق حلبي محمص طازج</span>
+        </div>
+        <!-- Set 2 (duplicate for seamless loop) -->
+        <div class="flex items-center gap-12 shrink-0 pl-12" aria-hidden="true">
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>سمن بلدي ١٠٠٪</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>خبز طازج يومياً</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>تغليف فاخر للهدايا</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>توصيل مبرد خلال ساعتين</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>شوكولاتة بلجيكية داكنة</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>فستق حلبي محمص طازج</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MENU & PRODUCTS CATALOG ================= -->
+    <section id="menu" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+      <div class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3">
+          <span class="text-xs font-semibold tracking-widest text-terracotta">قائمة التذوق</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-bold leading-tight">اختياراتنا اليومية من المطبخ</h2>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-72">
+          <svg class="w-4 h-4 absolute right-4 top-1/2 -translate-y-1/2 text-espressoSoft dark:text-[#B6A99D]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ابحث عن صنف أو نكهة..."
+            class="w-full h-11 pr-11 pl-4 rounded-full border hairline-border bg-transparent text-sm focus:outline-none focus:border-terracotta transition-colors placeholder:text-espressoSoft/70 dark:placeholder:text-[#B6A99D]/70"
+          />
+        </div>
+      </div>
+
+      <!-- Animated Sliding Category Filter Bar -->
+      <div class="reveal-on-scroll mb-12 overflow-x-auto pb-2 -mx-5 px-5 sm:mx-0 sm:px-0">
+        <div id="categoryBar" class="relative inline-flex items-center p-1 rounded-full border hairline-border bg-creamDark/50 dark:bg-charcoalCard/60 min-w-max">
+          <div id="categoryIndicator"></div>
+          <button type="button" data-cat="الكل" class="cat-btn relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-300 text-cream">الكل</button>
+          <button type="button" data-cat="شرقي فاخر" class="cat-btn relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-300">شرقي فاخر</button>
+          <button type="button" data-cat="تورتات وجاتوه" class="cat-btn relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-300">تورتات وجاتوه</button>
+          <button type="button" data-cat="بوكسات هدايا" class="cat-btn relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-300">بوكسات هدايا</button>
+          <button type="button" data-cat="مخبوزات فرنسية" class="cat-btn relative z-10 px-5 py-2 text-sm font-medium rounded-full transition-colors duration-300">مخبوزات فرنسية</button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden text-center py-20 border hairline-border rounded-2xl border-dashed">
+        <p class="font-editorial text-2xl mb-2">لم نجد أصنافاً مطابقة لبحثك</p>
+        <p class="text-sm text-espressoSoft dark:text-[#B6A99D] mb-5">جرّب البحث بكلمة أخرى أو تصفح كل التصنيفات.</p>
+        <button type="button" id="resetFiltersBtn" class="px-5 py-2.5 rounded-full border hairline-border text-sm font-medium hover:border-terracotta hover:text-terracotta transition-colors">
+          عرض كل الحلويات
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= OUR STORY SECTION ================= -->
+    <section id="story" class="border-y hairline-border bg-creamDark/45 dark:bg-charcoalCard/40 py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="reveal-on-scroll lg:col-span-6 relative">
+          <div class="aspect-[4/3] overflow-hidden rounded-[20px] border hairline-border">
+            <img
+              src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=1000&q=85"
+              alt="تفاصيل صناعة الحلويات في نقش"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              onerror="this.src='https://placehold.co/900x675/F3EDE3/1C1613?text=Naqsh+Atelier'"
+            />
+          </div>
+          <div class="absolute -bottom-6 -left-3 sm:left-6 bg-espresso text-cream dark:bg-[#F5EFE6] dark:text-charcoal px-6 py-4 rounded-2xl">
+            <div class="font-editorial text-2xl font-bold leading-none">منذ ٢٠١٦</div>
+            <div class="text-[11px] opacity-80 mt-1">حِرفة تتوارث الدقة والهدوء</div>
+          </div>
+        </div>
+
+        <div class="reveal-on-scroll lg:col-span-6 space-y-6 lg:pr-8">
+          <span class="text-xs font-semibold tracking-widest text-pistachio">قصتنا</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-bold leading-tight">
+            نؤمن أن الفخامة تكمن في <span class="italic text-terracotta">بساطة المكوّن</span> وإتقان الوقت
+          </h2>
+          <p class="text-espressoSoft dark:text-[#B6A99D] leading-relaxed font-light">
+            بدأنا في <strong>نَقْش</strong> بورشة صغيرة تبحث عن توازن مفقود في عالم الحلويات: حلاوة لا تُثقل، قرمشة تحافظ على نضارتها لساعات، وتغليف يشبه إهداء كتاب نادر.
+          </p>
+          <p class="text-espressoSoft dark:text-[#B6A99D] leading-relaxed font-light">
+            لا نستخدم النكهات الصناعية ولا الزيوت المهدرجة. كل صينية بقلاوة تُدهن يدوياً بالسمن البلدي، وكل تارت يُحضّر بزبدة فرنسية طبيعية في صباح يوم توصيله.
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 pt-6 border-t hairline-border">
+            <div>
+              <div class="font-semibold text-sm mb-1">تحضير حسب الطلب</div>
+              <p class="text-xs text-espressoSoft dark:text-[#B6A99D] leading-relaxed">بوكسات المناسبات الخاصة وتورتات الزفاف تُصمّم بعناية معك خطوة بخطوة.</p>
+            </div>
+            <div>
+              <div class="font-semibold text-sm mb-1">تغليف صديق للبيئة</div>
+              <p class="text-xs text-espressoSoft dark:text-[#B6A99D] leading-relaxed">علب كرتونية فاخرة قابلة لإعادة الاستخدام بألوان ترابية هادئة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <!-- Info Column -->
+        <div class="reveal-on-scroll lg:col-span-5 space-y-8">
+          <div class="space-y-3">
+            <span class="text-xs font-semibold tracking-widest text-terracotta">تواصل معنا</span>
+            <h2 class="font-editorial text-4xl sm:text-5xl font-bold leading-tight">نسعد بتجهيز مناسبتك القادمة</h2>
+            <p class="text-sm text-espressoSoft dark:text-[#B6A99D] leading-relaxed font-light">
+              سواء كنت تبحث عن هدية راقية، أو ضيافة متكاملة لتجمع عائلي أو شركة، فريقنا جاهز للرد عليك سريعاً.
+            </p>
+          </div>
+
+          <div class="space-y-5 border-t hairline-border pt-6 text-sm">
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full border hairline-border flex items-center justify-center shrink-0 text-terracotta">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold mb-0.5">الفروع</div>
+                <div class="text-espressoSoft dark:text-[#B6A99D]">الزمالك، القاهرة — شارع ٢٦ يوليو · جليم، الإسكندرية</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full border hairline-border flex items-center justify-center shrink-0 text-terracotta">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold mb-0.5">مواعيد العمل</div>
+                <div class="text-espressoSoft dark:text-[#B6A99D]">يومياً من ٩:٠٠ صباحاً حتى ١١:٠٠ مساءً</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full border hairline-border flex items-center justify-center shrink-0 text-terracotta">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold mb-0.5">الهاتف وواتساب</div>
+                <div class="text-espressoSoft dark:text-[#B6A99D]" dir="ltr">+20 100 245 8910</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="reveal-on-scroll lg:col-span-7">
+          <form id="contactForm" class="p-7 sm:p-10 rounded-[24px] border hairline-border bg-creamDark/40 dark:bg-charcoalCard/60 space-y-7">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+              <div class="floating-group relative">
+                <input id="cName" type="text" required placeholder=" " class="peer w-full bg-transparent border-b hairline-border py-2.5 text-sm focus:outline-none focus:border-terracotta transition-colors" />
+                <label for="cName" class="pointer-events-none absolute right-0 top-2.5 text-sm text-espressoSoft dark:text-[#B6A99D] transition-all duration-300 origin-right">الاسم الكامل</label>
+              </div>
+              <div class="floating-group relative">
+                <input id="cPhone" type="tel" required placeholder=" " class="peer w-full bg-transparent border-b hairline-border py-2.5 text-sm focus:outline-none focus:border-terracotta transition-colors" />
+                <label for="cPhone" class="pointer-events-none absolute right-0 top-2.5 text-sm text-espressoSoft dark:text-[#B6A99D] transition-all duration-300 origin-right">رقم الهاتف / واتساب</label>
+              </div>
+            </div>
+            <div class="floating-group relative">
+              <input id="cSubject" type="text" required placeholder=" " class="peer w-full bg-transparent border-b hairline-border py-2.5 text-sm focus:outline-none focus:border-terracotta transition-colors" />
+              <label for="cSubject" class="pointer-events-none absolute right-0 top-2.5 text-sm text-espressoSoft dark:text-[#B6A99D] transition-all duration-300 origin-right">نوع الطلب (هدية، مناسبة، تورتة خاصة...)</label>
+            </div>
+            <div class="floating-group relative">
+              <textarea id="cMsg" rows="3" required placeholder=" " class="peer w-full bg-transparent border-b hairline-border py-2.5 text-sm focus:outline-none focus:border-terracotta transition-colors resize-none"></textarea>
+              <label for="cMsg" class="pointer-events-none absolute right-0 top-2.5 text-sm text-espressoSoft dark:text-[#B6A99D] transition-all duration-300 origin-right">تفاصيل رسالتك</label>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto px-9 py-3.5 rounded-full bg-espresso text-cream dark:bg-[#F5EFE6] dark:text-charcoal text-sm font-semibold hover:bg-terracotta dark:hover:bg-terracotta dark:hover:text-white transition-all duration-300 inline-flex items-center justify-center gap-2">
+              <span>إرسال الرسالة</span>
+              <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t hairline-border py-10 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espressoSoft dark:text-[#B6A99D]">
+      <div class="flex items-center gap-3">
+        <span class="font-editorial text-2xl font-bold text-espresso dark:text-[#F5EFE6]">نَقْش</span>
+        <span>© ٢٠٢٦ جميع الحقوق محفوظة — Naqsh Patisserie</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#menu" class="hover:text-terracotta transition-colors">القائمة</a>
+        <a href="#story" class="hover:text-terracotta transition-colors">قصتنا</a>
+        <a href="#contact" class="hover:text-terracotta transition-colors">تواصل معنا</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= PRODUCT DETAILS SLIDE-OVER DRAWER (LEFT IN RTL) ================= -->
+  <div id="productBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px]"></div>
+  <aside id="productDrawer" aria-hidden="true" class="drawer-panel-left fixed top-0 left-0 bottom-0 z-50 w-full max-w-md bg-cream dark:bg-charcoal border-r hairline-border shadow-2xl flex flex-col">
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b hairline-border shrink-0">
+      <span class="text-xs font-semibold tracking-wider text-espressoSoft dark:text-[#B6A99D]" id="drawerCategory">تصنيف المنتج</span>
+      <button id="closeProductDrawer" type="button" aria-label="إغلاق" class="w-9 h-9 rounded-full border hairline-border flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Content -->
+    <div class="flex-1 overflow-y-auto">
+      <div class="aspect-[4/3] w-full overflow-hidden bg-creamDark dark:bg-charcoalCard">
+        <img id="drawerImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="p-6 space-y-6">
+        <div>
+          <h3 id="drawerTitle" class="font-editorial text-3xl font-bold leading-snug"></h3>
+          <p id="drawerDesc" class="text-sm text-espressoSoft dark:text-[#B6A99D] leading-relaxed mt-2 font-light"></p>
+        </div>
+
+        <!-- Ingredients / Allergens Tags -->
+        <div>
+          <div class="text-xs font-semibold mb-2.5 text-espressoSoft dark:text-[#B6A99D]">المكونات الرئيسية</div>
+          <div id="drawerTags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Weight Selector -->
+        <div>
+          <div class="text-xs font-semibold mb-2.5 text-espressoSoft dark:text-[#B6A99D]">اختر الوزن أو الحجم</div>
+          <div id="drawerWeights" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Quantity Stepper -->
+        <div class="flex items-center justify-between pt-2 border-t hairline-border">
+          <span class="text-sm font-medium">الكمية</span>
+          <div class="flex items-center gap-3 border hairline-border rounded-full px-2 py-1">
+            <button type="button" id="qtyMinus" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-creamDark dark:hover:bg-charcoalCard transition-colors">−</button>
+            <span id="drawerQty" class="w-6 text-center text-sm font-semibold">1</span>
+            <button type="button" id="qtyPlus" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-creamDark dark:hover:bg-charcoalCard transition-colors">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div class="p-6 border-t hairline-border bg-creamDark/40 dark:bg-charcoalCard/60 shrink-0 space-y-3">
+      <div class="flex items-baseline justify-between">
+        <span class="text-xs text-espressoSoft dark:text-[#B6A99D]">الإجمالي</span>
+        <span id="drawerPrice" class="font-editorial text-3xl font-bold leading-none">0 ج.م</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="addToCartBtn" type="button" class="h-12 rounded-full bg-espresso text-cream dark:bg-[#F5EFE6] dark:text-charcoal text-sm font-semibold hover:bg-terracotta dark:hover:bg-terracotta dark:hover:text-white transition-colors">
+          أضف للسلة
+        </button>
+        <button id="quickWhatsappBtn" type="button" class="h-12 rounded-full border border-pistachio text-pistachio hover:bg-pistachio hover:text-white text-sm font-semibold transition-colors">
+          طلب سريع واتساب
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= SHOPPING CART SLIDE-OVER DRAWER ================= -->
+  <div id="cartBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px]"></div>
+  <aside id="cartDrawer" aria-hidden="true" class="drawer-panel-left fixed top-0 left-0 bottom-0 z-50 w-full max-w-md bg-cream dark:bg-charcoal border-r hairline-border shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between px-6 py-4 border-b hairline-border">
+      <h3 class="font-editorial text-2xl font-bold">سلة الطلبات</h3>
+      <button id="closeCartDrawer" type="button" aria-label="إغلاق السلة" class="w-9 h-9 rounded-full border hairline-border flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Dynamic cart items -->
+    </div>
+
+    <div class="p-6 border-t hairline-border bg-creamDark/40 dark:bg-charcoalCard/60 space-y-4">
+      <div class="flex items-baseline justify-between">
+        <span class="text-sm text-espressoSoft dark:text-[#B6A99D]">المجموع الفرعي</span>
+        <span id="cartSubtotal" class="font-editorial text-3xl font-bold leading-none">0 ج.م</span>
+      </div>
+      <button id="checkoutWhatsappBtn" type="button" class="w-full h-12 rounded-full bg-pistachio text-white text-sm font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+        <span>إتمام الطلب عبر واتساب</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[70] bg-espresso text-cream dark:bg-[#F5EFE6] dark:text-charcoal px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-3 text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script>
+    // ---------- Data Catalog (9 Artisan Products) ----------
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'بقلاوة بالفستق الحلبي الفاخر',
+        category: 'شرقي فاخر',
+        price: 520,
+        subtitle: '٤٠ طبقة رقيقة مدهونة بالسمن البلدي الصافي',
+        description: 'رقائق عجين فيلو مقرمشة تُخبز ببطء على نار هادئة حتى تكتسب لوناً عنبرياً، محشوة بقلب سخي من الفستق الحلبي المحمص ومُسقاة بشربات خفيف بالهيل.',
+        ingredients: ['سمن بلدي', 'فستق حلبي', 'دقيق قمح', 'سكر خفيف', 'ماء زهر'],
+        image: 'https://images.unsplash.com/photo-1598839950984-034f6dc7b495?auto=format&fit=crop&w=900&q=80',
+        sizes: [
+          { label: 'نص كيلو', mult: 0.55 },
+          { label: 'كيلو', mult: 1 },
+          { label: 'بوكس مناسبات', mult: 1.85 },
+        ],
+      },
+      {
+        id: 2,
+        name: 'تارت الفستق والتوت البري',
+        category: 'تورتات وجاتوه',
+        price: 460,
+        subtitle: 'قشرة زبدة فرنسية وكريمة فستق مخملية',
+        description: 'توازن دقيق بين حموضة التوت البري الطازج وغنى كريمة الفستق المحضرة يومياً داخل قشرة سابليه هشة بالزبدة الطبيعية.',
+        ingredients: ['زبدة فرنسية', 'كريمة فستق', 'توت بري', 'لوز مطحون', 'بيض طازج'],
+        image: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80',
+        sizes: [
+          { label: 'نص كيلو', mult: 0.6 },
+          { label: 'كيلو', mult: 1 },
+          { label: 'بوكس مناسبات', mult: 1.75 },
+        ],
+      },
+      {
+        id: 3,
+        name: 'بوكس نَقْش المَلَكي',
+        category: 'بوكسات هدايا',
+        price: 680,
+        subtitle: 'تشكيلة مُنتقاة للضيافة والإهداء الراقي',
+        description: 'علبة كرتونية فاخرة باللون الترابي تضم ٣٢ قطعة مختارة بعناية من البقلاوة، الماكرون الفرنسي، وترافل الشوكولاتة الداكنة.',
+        ingredients: ['فستق حلبي', 'شوكولاتة داكنة', 'لوز فرنسي', 'سمن بلدي', 'مكسرات مشكلة'],
+        image: 'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=900&q=80',
+        sizes: [
+          { label: 'نص كيلو', mult: 0.65 },
+          { label: 'كيلو', mult: 1 },
+          { label: 'بوكس مناسبات', mult: 1.6 },
+        ],
+      },
+      {
+        id: 4,
+        name: 'كرواسون الزبدة واللوز المحمص',
+        category: 'مخبوزات فرنسية',
+        price: 240,
+        subtitle: 'توريق ٧٢ ساعة مع كريمة اللوز الدافئة',
+        description: 'عجين مخمر على البارد لمدة ثلاثة أيام يمنح الكرواسون هشاشة خفيفة كالسحاب، محشو بكريمة اللوز ومغطى برقائق اللوز المحمص.',
+        ingredients: ['زبدة معتقة', 'كريمة لوز', 'دقيق فرنسي', 'خميرة طبيعية'],
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+        sizes: [
+          { label: 'نص كيلو', mult: 0.55 },
+          { label: 'كيلو', mult: 1 },
+          { label: 'بوكس مناسبات', mult: 1.8 },
+        ],
+      },
+      {
+        id: 5,
+        name: 'تورتة شوكولاتة داكنة ٧٠٪',
+        category: 'تورتات وجاتوه',
+        price: 540,
+        subtitle: 'طبقات غنية من الجناش البلجيكي والقهوة',
+        description: 'كيك شوكولاتة رطب يتوسطه جناش بلجيكي داكن بنسبة ٧٠٪ ولمسة خفيفة من الإسبريسو الإيطالي لإبراز عمق الكاكاو.',
+        ingredients: ['شوكولاتة بلجيكية', 'كريمة طبيعية', 'إسبريسو', 'بندق محمص'],
+        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
+        sizes: [
+          { label: 'نص كيلو', mult: 0.6 },
+          { label: 'كيلو', mult: 1 },
+          { label: 'بوكس مناسبات', mult: 1.8 },
+        ],
+      },
+      {
+        id: 6,
+        name: 'كنافة نابلسية بالقشطة والمستكة',
+        category: 'شرقي فاخر',
+        price: 390,
+        subtitle: 'قرمشة ذهبية مع قشطة بلدية دافئة',
+        description: 'خيوط كنافة رفيعة تُحمص بالسمن البلدي وتُحشى بقشطة طازجة معطرة بالمستكة اليونانية الأصلية.',
+        ingredients: ['كنافة طازجة', 'قشطة بلدي', 'مستكة', 'سمن بلدي', 'فستق مجروش'],
+        image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=900&q=80',
+        sizes: [
+          { label: 'نص كيلو', mult: 0.55 },
+          { label: 'كيلو', mult: 1 },
+          { label: 'بوكس مناسبات', mult: 1.85 },
+        ],
+      },
+      {
+        id: 7,
+        name: 'بوكس الماكرون الفرنسي الكلاسيك',
+        category: 'بوكسات هدايا',
+        price: 420,
+        subtitle: '١٢ قطعة بألوان طبيعية ونكهات موسمية',
+        description: 'قشرة لوز ناعمة بحشوات متنوعة: فانيليا مدغشقر، فستق، كراميل مملح، وتوت أحمر، مرتبة في علبة هدايا أنيقة.',
+        ingredients: ['دقيق لوز', 'بياض بيض', 'فانيليا طبيعية', 'فستق', 'كراميل'],
+        image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=900&q=80',
+        sizes: [
+          { label: 'نص كيلو', mult: 0.7 },
+          { label: 'كيلو', mult: 1 },
+          { label: 'بوكس مناسبات', mult: 1.75 },
+        ],
+      },
+      {
+        id: 8,
+        name: 'ترافل الشوكولاتة والهيل المحمص',
+        category: 'بوكسات هدايا',
+        price: 360,
+        subtitle: 'قطع صغيرة تذوب فوراً مع القهوة العربية',
+        description: 'ترافل يدوي الصنع يجمع بين مرارة الكاكاو الخام ودفء الهيل الأخضر المطحون طازجاً، خيار مثالي بجانب القهوة.',
+        ingredients: ['شوكولاتة داكنة', 'هيل أخضر', 'كريمة', 'كاكاو خام'],
+        image: 'https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=900&q=80',
+        sizes: [
+          { label: 'نص كيلو', mult: 0.58 },
+          { label: 'كيلو', mult: 1 },
+          { label: 'بوكس مناسبات', mult: 1.85 },
+        ],
+      },
+      {
+        id: 9,
+        name: 'تارت الليمون والميرنج المحمص',
+        category: 'مخبوزات فرنسية',
+        price: 340,
+        subtitle: 'حموضة منعشة تحت غيمة ميرنج ذهبية',
+        description: 'كريمة ليمون طبيعية حريرية داخل قاعدة بسكويت مقرمشة، تعلوها طبقة ميرنج خفيفة مُحمرة باللهب لإضافة عمق ناعم.',
+        ingredients: ['ليمون طازج', 'زبدة فرنسية', 'بيض', 'سكر ناعم', 'فانيليا'],
+        image: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80',
+        sizes: [
+          { label: 'نص كيلو', mult: 0.58 },
+          { label: 'كيلو', mult: 1 },
+          { label: 'بوكس مناسبات', mult: 1.75 },
+        ],
+      },
+    ];
+
+    // ---------- State ----------
+    let activeCategory = 'الكل';
+    let searchQuery = '';
+    let activeProduct = null;
+    let selectedSizeIndex = 1; // default: كيلو
+    let selectedQty = 1;
+    let cart = [];
+
+    // ---------- Utility ----------
+    const formatPrice = (num) => `${Math.round(num).toLocaleString('en-US')} ج.م`;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    // ---------- Theme Toggle ----------
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('naqsh-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('naqsh-theme', isDark ? 'dark' : 'light');
+      requestAnimationFrame(moveCategoryIndicator);
+    });
+
+    // ---------- Scroll Progress Bar ----------
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = `${progress}%`;
+    }, { passive: true });
+
+    // ---------- Mobile Menu ----------
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('openMobileMenuBtn').addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    document.getElementById('closeMobileMenuBtn').addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ---------- Scroll Reveal Observer ----------
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal-on-scroll').forEach((el) => revealObserver.observe(el));
+
+    // ---------- Sliding Category Indicator ----------
+    const categoryBar = document.getElementById('categoryBar');
+    const indicator = document.getElementById('categoryIndicator');
+    const catBtns = document.querySelectorAll('.cat-btn');
+
+    function moveCategoryIndicator() {
+      const activeBtn = Array.from(catBtns).find((b) => b.dataset.cat === activeCategory);
+      if (!activeBtn) return;
+      const barRect = categoryBar.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      const offsetLeft = btnRect.left - barRect.left;
+      indicator.style.width = `${btnRect.width}px`;
+      indicator.style.left = `0px`;
+      indicator.style.transform = `translateX(${offsetLeft}px)`;
+
+      catBtns.forEach((b) => {
+        const isDark = document.documentElement.classList.contains('dark');
+        if (b === activeBtn) {
+          b.style.color = isDark ? '#14110F' : '#FBF8F3';
+        } else {
+          b.style.color = '';
+        }
+      });
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        moveCategoryIndicator();
+        renderProducts();
+      });
+    });
+    window.addEventListener('resize', moveCategoryIndicator);
+
+    // ---------- Render Products ----------
+    const productsGrid = document.getElementById('productsGrid');
+    const emptyState = document.getElementById('emptyState');
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === 'الكل' || p.category === activeCategory;
+        const matchSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.subtitle.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        productsGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      productsGrid.innerHTML = filtered
+        .map(
+          (p, i) => `
+        <article
+          onclick="openProductDrawer(${p.id})"
+          tabindex="0"
+          role="button"
+          onkeydown="if(event.key==='Enter'||event.key===' '){openProductDrawer(${p.id});event.preventDefault();}"
+          class="product-card group cursor-pointer rounded-[20px] border hairline-border bg-cream dark:bg-charcoalCard overflow-hidden flex flex-col focus:outline-none focus:border-terracotta"
+          style="animation: heroReveal 0.65s var(--ease-editorial) ${i * 0.05}s backwards;"
+        >
+          <div class="relative aspect-[4/3] overflow-hidden bg-creamDark dark:bg-charcoal">
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              loading="lazy"
+              class="card-img w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/700x525/F3EDE3/1C1613?text=Naqsh'"
+            />
+            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-cream/90 dark:bg-charcoal/90 backdrop-blur-sm text-[11px] font-medium border hairline-border">
+              ${p.category}
+            </span>
+            <div class="action-strip absolute inset-x-0 bottom-0 bg-espresso/90 dark:bg-[#F5EFE6]/95 text-cream dark:text-charcoal px-4 py-3 text-xs font-semibold flex items-center justify-between">
+              <span>عرض التفاصيل</span>
+              <span class="text-base leading-none">+</span>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-editorial text-2xl font-bold leading-snug group-hover:text-terracotta transition-colors">${p.name}</h3>
+              <p class="text-xs text-espressoSoft dark:text-[#B6A99D] mt-1 font-light leading-relaxed">${p.subtitle}</p>
+            </div>
+            <div class="flex items-baseline justify-between pt-3 border-t hairline-border">
+              <span class="font-editorial text-2xl font-bold">${formatPrice(p.price)}</span>
+              <span class="text-[11px] text-espressoSoft dark:text-[#B6A99D]">سعر الكيلو</span>
+            </div>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      activeCategory = 'الكل';
+      moveCategoryIndicator();
+      renderProducts();
+    });
+
+    // ---------- Product Details Drawer ----------
+    const productBackdrop = document.getElementById('productBackdrop');
+    const productDrawer = document.getElementById('productDrawer');
+
+    function openProductDrawer(id) {
+      activeProduct = PRODUCTS.find((p) => p.id === id);
+      if (!activeProduct) return;
+
+      selectedSizeIndex = 1;
+      selectedQty = 1;
+
+      document.getElementById('drawerCategory').textContent = activeProduct.category;
+      document.getElementById('drawerImg').src = activeProduct.image;
+      document.getElementById('drawerImg').alt = activeProduct.name;
+      document.getElementById('drawerTitle').textContent = activeProduct.name;
+      document.getElementById('drawerDesc').textContent = activeProduct.description;
+      document.getElementById('drawerQty').textContent = selectedQty;
+
+      document.getElementById('drawerTags').innerHTML = activeProduct.ingredients
+        .map(
+          (tag) =>
+            `<span class="px-3 py-1 rounded-full border hairline-border text-xs text-espressoSoft dark:text-[#B6A99D]">${tag}</span>`
+        )
+        .join('');
+
+      renderSizeOptions();
+      updateDrawerPrice(false);
+
+      productBackdrop.classList.add('open');
+      productDrawer.classList.add('open');
+      productDrawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderSizeOptions() {
+      const container = document.getElementById('drawerWeights');
+      container.innerHTML = activeProduct.sizes
+        .map((s, idx) => {
+          const active = idx === selectedSizeIndex;
+          return `
+            <button
+              type="button"
+              onclick="selectSize(${idx})"
+              class="py-2.5 px-2 rounded-full text-xs font-medium border transition-all duration-300 ${
+                active
+                  ? 'bg-espresso text-cream border-espresso dark:bg-[#F5EFE6] dark:text-charcoal dark:border-[#F5EFE6]'
+                  : 'hairline-border hover:border-terracotta'
+              }"
+            >
+              ${s.label}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectSize(idx) {
+      selectedSizeIndex = idx;
+      renderSizeOptions();
+      updateDrawerPrice(true);
+    }
+
+    function getDrawerUnitPrice() {
+      return Math.round(activeProduct.price * activeProduct.sizes[selectedSizeIndex].mult);
+    }
+
+    function updateDrawerPrice(animate) {
+      const el = document.getElementById('drawerPrice');
+      el.textContent = formatPrice(getDrawerUnitPrice() * selectedQty);
+      if (animate) {
+        el.classList.remove('price-bump');
+        void el.offsetWidth;
+        el.classList.add('price-bump');
+      }
+    }
+
+    document.getElementById('qtyMinus').addEventListener('click', () => {
+      if (selectedQty > 1) {
+        selectedQty--;
+        document.getElementById('drawerQty').textContent = selectedQty;
+        updateDrawerPrice(true);
+      }
+    });
+
+    document.getElementById('qtyPlus').addEventListener('click', () => {
+      selectedQty++;
+      document.getElementById('drawerQty').textContent = selectedQty;
+      updateDrawerPrice(true);
+    });
+
+    function closeProductDrawerFn() {
+      productBackdrop.classList.remove('open');
+      productDrawer.classList.remove('open');
+      productDrawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeProductDrawer').addEventListener('click', closeProductDrawerFn);
+    productBackdrop.addEventListener('click', closeProductDrawerFn);
+
+    // Quick WhatsApp from product drawer
+    document.getElementById('quickWhatsappBtn').addEventListener('click', () => {
+      if (!activeProduct) return;
+      const sizeLabel = activeProduct.sizes[selectedSizeIndex].label;
+      const total = getDrawerUnitPrice() * selectedQty;
+      const msg = `مرحباً نَقْش باتيسيري، أرغب في طلب:\n• ${activeProduct.name} (${sizeLabel})\n• الكمية: ${selectedQty}\n• الإجمالي: ${formatPrice(total)}`;
+      window.open(`https://wa.me/201002458910?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    // ---------- Shopping Cart Drawer ----------
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartDrawer = document.getElementById('cartDrawer');
+
+    function openCart() {
+      renderCart();
+      cartBackdrop.classList.add('open');
+      cartDrawer.classList.add('open');
+      cartDrawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      cartBackdrop.classList.remove('open');
+      cartDrawer.classList.remove('open');
+      cartDrawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartDrawer').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+      if (!activeProduct) return;
+      const sizeObj = activeProduct.sizes[selectedSizeIndex];
+      const key = `${activeProduct.id}-${sizeObj.label}`;
+      const existing = cart.find((item) => item.key === key);
+
+      if (existing) {
+        existing.qty += selectedQty;
+      } else {
+        cart.push({
+          key,
+          id: activeProduct.id,
+          name: activeProduct.name,
+          image: activeProduct.image,
+          size: sizeObj.label,
+          unitPrice: getDrawerUnitPrice(),
+          qty: selectedQty,
+        });
+      }
+
+      updateCartBadge();
+      closeProductDrawerFn();
+      showToast(`تمت إضافة "${activeProduct.name}" إلى السلة`);
+    });
+
+    function updateCartBadge() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cartCountBadge');
+      badge.textContent = totalCount;
+      badge.classList.remove('scale-125');
+      void badge.offsetWidth;
+      badge.classList.add('scale-125');
+      setTimeout(() => badge.classList.remove('scale-125'), 220);
+    }
+
+    function changeCartQty(key, delta) {
+      const item = cart.find((i) => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.key !== key);
+      }
+      updateCartBadge();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const checkoutBtn = document.getElementById('checkoutWhatsappBtn');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <div class="w-14 h-14 rounded-full border hairline-border flex items-center justify-center mb-4 text-espressoSoft dark:text-[#B6A99D]">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+              </svg>
+            </div>
+            <p class="font-editorial text-2xl mb-1">سلتك فارغة حالياً</p>
+            <p class="text-xs text-espressoSoft dark:text-[#B6A99D]">أضف أصنافك المفضلة من قائمة الحلويات.</p>
+          </div>
+        `;
+        document.getElementById('cartSubtotal').textContent = formatPrice(0);
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      const subtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+      document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+        <div class="flex gap-3.5 pb-4 border-b hairline-border">
+          <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover shrink-0 border hairline-border" />
+          <div class="flex-1 flex flex-col justify-between min-w-0">
+            <div>
+              <h4 class="font-editorial text-lg font-bold leading-tight truncate">${item.name}</h4>
+              <div class="text-[11px] text-espressoSoft dark:text-[#B6A99D] mt-0.5">${item.size}</div>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <div class="flex items-center gap-2 border hairline-border rounded-full px-1.5 py-0.5 text-xs">
+                <button type="button" onclick="changeCartQty('${item.key}', -1)" class="w-6 h-6 rounded-full hover:bg-creamDark dark:hover:bg-charcoalCard">−</button>
+                <span class="w-4 text-center font-semibold">${item.qty}</span>
+                <button type="button" onclick="changeCartQty('${item.key}', 1)" class="w-6 h-6 rounded-full hover:bg-creamDark dark:hover:bg-charcoalCard">+</button>
+              </div>
+              <span class="text-sm font-semibold">${formatPrice(item.unitPrice * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    document.getElementById('checkoutWhatsappBtn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      const subtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+      const lines = cart.map((i) => `• ${i.name} (${i.size}) × ${i.qty} = ${formatPrice(i.unitPrice * i.qty)}`);
+      const msg = `مرحباً نَقْش باتيسيري، أرغب في إتمام طلبي:\n${lines.join('\n')}\n\nالمجموع الكلي: ${formatPrice(subtotal)}`;
+      window.open(`https://wa.me/201002458910?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    // ---------- Contact Form ----------
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      showToast(`شكراً لك يا ${name}، تم استلام رسالتك وسنتواصل معك قريباً.`);
+      e.target.reset();
+    });
+
+    // ---------- Escape Key closes drawers ----------
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductDrawerFn();
+        closeCart();
+        mobileMenu.classList.remove('open');
+      }
+    });
+
+    // ---------- Init ----------
+    renderProducts();
+    window.addEventListener('load', () => {
+      moveCategoryIndicator();
+      setTimeout(moveCategoryIndicator, 150);
+    });
+    // Ensure indicator aligns immediately after fonts load
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(moveCategoryIndicator);
+    }
+  </script>
+</body>
+</html>
